@@ -63,6 +63,8 @@ auth.onAuthStateChanged(u => {
   $("#avt").onclick = () => { location.href = "compte.html"; };
   $("#cnt").textContent = CATS.length;
   const cg = $("#cg");
+  const draw = () => {
+  cg.innerHTML = "";
   CATS.forEach(c => {
     const b = document.createElement("button"); b.className = "cc";
     b.innerHTML = '<div class="cph"></div><div class="cn"></div><div class="cv">Voir ' + ico('<path d="M9 5l7 7-7 7"/>') + '</div>';
@@ -70,6 +72,7 @@ auth.onAuthStateChanged(u => {
     b.onclick = () => { location.hash = c.id; };
     cg.appendChild(b);
   });
+  };
   function route() {
     const c = CATS.find(x => x.id === location.hash.slice(1));
     $("#vList").classList.toggle("hide", !!c); $("#vCat").classList.toggle("hide", !c);
@@ -77,7 +80,8 @@ auth.onAuthStateChanged(u => {
     scrollTo(0, 0);
   }
   $("#back").onclick = () => { location.hash = ""; };
-  window.addEventListener("hashchange", route); route();
+  window.addEventListener("hashchange", route); draw(); route();
+  db.collection("categories").get().then(s => { s.forEach(d => { const c = CATS.find(x => x.id === d.id), v = d.data(); if (c) { if (v.nom) c.nom = v.nom; if (v.photo) c.photo = v.photo; } }); draw(); route(); }).catch(() => {});
   document.querySelectorAll("#nav button").forEach(b => b.onclick = () => {
     const v = b.dataset.v;
     if (v === "home") location.href = "accueil.html"; else if (v === "crew") location.href = "ouvriers.html"; else if (v === "me") location.href = "compte.html"; else { location.hash = ""; }
