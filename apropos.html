@@ -36,7 +36,7 @@
 <script src="firebase.js"></script>
 <script>
 // ---- À MODIFIER : tes coordonnées ----
-const TEL = "+221770000000", WA = "221770000000", MAIL = "support@exemple.com";
+const TEL = "+221755545742", WA = "221755545742", MAIL = "support@exemple.com";
 auth.onAuthStateChanged(u => {
   if (!u || !u.emailVerified) { if (u) auth.signOut(); location.replace("index.html"); return; }
   $("#aTel").href = "tel:" + TEL; $("#aWa").href = "https://wa.me/" + WA; $("#aMail").href = "mailto:" + MAIL;
