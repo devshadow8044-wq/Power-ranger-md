@@ -76,6 +76,7 @@ const ago = d => {
 const toast = t => { const e = $("#toast"); e.textContent = t; e.classList.remove("hide"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.add("hide"), 1800); };
 auth.onAuthStateChanged(u => {
   if (!u || !u.emailVerified) { if (u) auth.signOut(); location.replace("index.html"); return; }
+  db.collection("users").doc(u.uid).get().then(d => { if (d.exists && d.data().blocked === true) { auth.signOut(); location.replace("index.html"); } }).catch(() => {});
   const patron = u.email.toLowerCase() === OWNER_EMAIL.toLowerCase(), n = u.displayName || u.email;
   $("#hi").textContent = "Salut, " + n.split(" ")[0];
   $("#role").textContent = patron ? "Patron" : "Maçon";
