@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0f">
+<title>App Maçon – Avis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="bg"></div>
+<main class="pagew">
+ <header class="dh"><button class="rb2" id="back" aria-label="Retour"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="sp"></div></header>
+ <h1 class="hello">Avis</h1>
+ <p class="role">Ce que disent nos utilisateurs</p>
+ <div class="sum"><div class="big2"><b id="avg">0,0</b><div class="stars" id="avgs"></div><span id="tot">0 avis</span></div><div class="bars" id="bars"></div></div>
+ <button class="go gold" id="give" style="width:100%;margin-bottom:18px">Donner mon avis</button>
+ <div class="sech"><h2>Tous les avis</h2><span id="cnt">0</span></div>
+ <div id="rl"><div class="empty">Chargement…</div></div>
+</main>
+<nav id="nav"><button data-v="home"><svg viewBox="0 0 24 24"><path class="duo" d="M4.5 11.2 12 4.2l7.5 7v8.3a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1z"/><path d="M9.5 20.5v-4.8a2.5 2.5 0 0 1 5 0v4.8"/><path d="M16.2 7.200V4.500h2v4.600"/></svg><span>Accueil</span></button><button data-v="work"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg><span>Travail</span></button><button data-v="crew"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17.5 14c2.8 0 4 1.8 4 5"/></svg><span>Ouvriers</span></button><button data-v="me"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>Compte</span></button></nav>
+<div id="sheet" class="hide"><div class="sh2"><h3>Ton avis</h3><p>Note le service et laisse un commentaire.</p>
+ <div class="rate" id="rate"></div>
+ <textarea class="ta" id="tx" maxlength="300" placeholder="Écris ton commentaire (facultatif)"></textarea><small class="cnt2" id="cn">0 / 300</small>
+ <button class="go" id="send">Envoyer mon avis</button><button class="cx" id="cx">Fermer</button></div></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check-compat.js"></script>
+<script src="firebase.js"></script>
+<script>
+// ---- son de succès (généré par le navigateur, aucun fichier à ajouter) ----
+let _ac;
+function unlockAudio() { try { _ac = _ac || new (window.AudioContext || window.webkitAudioContext)(); if (_ac.state === "suspended") _ac.resume(); } catch (e) {} }
+["click", "touchstart", "keydown"].forEach(ev => document.addEventListener(ev, unlockAudio, { passive: true }));
+function chime() {
+  try {
+    unlockAudio(); const t0 = _ac.currentTime + .25;
+    [[659.25, 0], [830.61, .12], [987.77, .24], [1318.51, .38]].forEach(([f, d], i) => {
+      const o = _ac.createOscillator(), g = _ac.createGain(); o.type = "sine"; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t0 + d); g.gain.exponentialRampToValueAtTime(i === 3 ? .22 : .16, t0 + d + .02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d + (i === 3 ? .9 : .45));
+      o.connect(g); g.connect(_ac.destination); o.start(t0 + d); o.stop(t0 + d + 1);
+    });
+  } catch (e) {}
+}
+// ---- fenêtre succès / erreur ----
+function popup(type, msg, cb) {
+  const old = document.getElementById("pop"); if (old) old.remove();
+  const ok = type === "ok", o = document.createElement("div"); o.id = "pop"; o.className = "pop " + type;
+  o.innerHTML = '<div class="pbox" role="alertdialog" aria-modal="true"><div class="pic"><svg viewBox="0 0 24 24">' + (ok ? '<path d="M5 12.500l4.500 4.500L19 7.500"/>' : '<path d="M6 6l12 12M18 6L6 18"/>') + '</svg>' + (ok ? Array.from({ length: 8 }, (_, k) => '<i class="spk" style="--a:' + k * 45 + 'deg"></i>').join("") : "") + '</div><h3>' + (ok ? "Succès" : "Erreur") + '</h3><p></p><button type="button" class="go pok">OK</button></div>';
+  o.querySelector("p").textContent = msg; document.body.appendChild(o); if (ok) chime();
+  const b = o.querySelector(".pok"); let done = false;
+  const close = () => { if (done) return; done = true; o.remove(); if (cb) cb(); };
+  b.onclick = close; o.onclick = e => { if (e.target === o) close(); }; b.focus();
+}
+const ini = s => s.trim().split(/\s+/).slice(0, 2).map(w => w[0] || "").join("").toUpperCase();
+const STAR = '<svg viewBox="0 0 24 24"><path d="M12 3.500l2.700 5.500 6 .9-4.400 4.200 1 6-5.300-2.800-5.300 2.800 1-6L3.300 9.900l6-.9z"/></svg>';
+const starsRow = n => { let h = ""; for (let i = 1; i <= 5; i++) h += STAR.replace("<svg", i <= n ? '<svg class="on"' : "<svg"); return h; };
+auth.onAuthStateChanged(u => {
+  if (!u || !u.emailVerified) { if (u) auth.signOut(); location.replace("index.html"); return; }
+  const name = u.displayName || u.email, col = db.collection("avis");
+  let mine = null, pick = 0;
+  const rate = $("#rate"); for (let i = 1; i <= 5; i++) { const b = document.createElement("button"); b.type = "button"; b.innerHTML = STAR; b.setAttribute("aria-label", i + " étoile" + (i > 1 ? "s" : "")); b.onclick = () => { pick = i; paintRate(); }; rate.appendChild(b); }
+  const paintRate = () => Array.from(rate.children).forEach((b, k) => b.classList.toggle("on", k < pick));
+  const sheet = v => $("#sheet").classList.toggle("hide", !v);
+  $("#give").onclick = () => { pick = mine ? mine.stars : 0; $("#tx").value = mine ? (mine.text || "") : ""; $("#cn").textContent = $("#tx").value.length + " / 300"; paintRate(); sheet(true); };
+  $("#cx").onclick = () => sheet(false); $("#sheet").onclick = e => { if (e.target.id === "sheet") sheet(false); };
+  $("#tx").oninput = () => { $("#cn").textContent = $("#tx").value.length + " / 300"; };
+  $("#send").onclick = async () => {
+    if (!pick) return popup("err", "Choisis une note de 1 à 5 étoiles.");
+    try {
+      await col.doc(u.uid).set({ uid: u.uid, name, stars: pick, text: $("#tx").value.trim().slice(0, 300), at: firebase.firestore.FieldValue.serverTimestamp() });
+      sheet(false); popup("ok", "Merci pour ton avis !");
+    } catch (x) { popup("err", "Impossible d’envoyer ton avis. Réessaie plus tard."); }
+  };
+  col.orderBy("at", "desc").onSnapshot(s => {
+    const list = s.docs.map(d => ({ id: d.id, ...d.data() })), n = list.length;
+    mine = list.find(r => r.id === u.uid) || null; $("#give").textContent = mine ? "Modifier mon avis" : "Donner mon avis";
+    const avg = n ? list.reduce((a, r) => a + (+r.stars || 0), 0) / n : 0;
+    $("#avg").textContent = avg.toFixed(1).replace(".", ","); $("#avgs").innerHTML = starsRow(Math.round(avg)); $("#tot").textContent = n + " avis"; $("#cnt").textContent = n;
+    $("#bars").innerHTML = [5, 4, 3, 2, 1].map(k => { const c = list.filter(r => +r.stars === k).length; return '<div class="br"><em>' + k + '</em><i><u style="width:' + (n ? c / n * 100 : 0) + '%"></u></i></div>'; }).join("");
+    const box = $("#rl"); box.innerHTML = "";
+    if (!n) { const e = document.createElement("div"); e.className = "empty"; e.textContent = "Aucun avis pour le moment. Sois le premier !"; box.appendChild(e); return; }
+    list.forEach(r => {
+      const d = document.createElement("div"); d.className = "rv" + (r.id === u.uid ? " me" : "");
+      d.innerHTML = '<div class="top2"><div class="cav"></div><div class="nm"><b></b><small></small></div></div><div class="stars"></div><p></p>';
+      d.querySelector(".cav").textContent = ini(r.name || "?"); d.querySelector(".nm b").textContent = r.name || "Utilisateur";
+      d.querySelector(".nm small").textContent = r.at ? r.at.toDate().toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) : "À l’instant";
+      if (r.id === u.uid) { const t = document.createElement("span"); t.className = "me-tag"; t.textContent = "Ton avis"; d.querySelector(".top2").appendChild(t); }
+      d.querySelector(".stars").innerHTML = starsRow(+r.stars || 0);
+      const p = d.querySelector("p"); if (r.text) p.textContent = r.text; else p.remove();
+      box.appendChild(d);
+    });
+  }, () => { $("#rl").innerHTML = '<div class="empty">Impossible de charger les avis. Vérifie les règles Firebase.</div>'; });
+  $("#back").onclick = () => { location.href = "accueil.html"; };
+  document.querySelectorAll("#nav button").forEach(b => b.onclick = () => {
+    const v = b.dataset.v; location.href = v === "home" ? "accueil.html" : v === "work" ? "travail.html" : v === "crew" ? "ouvriers.html" : "compte.html";
+  });
+});
+</script>
+</body>
+</html>
