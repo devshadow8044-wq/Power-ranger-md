@@ -43,12 +43,26 @@
 <script src="firebase.js"></script>
 <script>
 let signup;
+// ---- son de succès (généré par le navigateur, aucun fichier à ajouter) ----
+let _ac;
+function unlockAudio() { try { _ac = _ac || new (window.AudioContext || window.webkitAudioContext)(); if (_ac.state === "suspended") _ac.resume(); } catch (e) {} }
+["click", "touchstart", "keydown"].forEach(ev => document.addEventListener(ev, unlockAudio, { passive: true }));
+function chime() {
+  try {
+    unlockAudio(); const t0 = _ac.currentTime + .25;
+    [[659.25, 0], [830.61, .12], [987.77, .24], [1318.51, .38]].forEach(([f, d], i) => {
+      const o = _ac.createOscillator(), g = _ac.createGain(); o.type = "sine"; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t0 + d); g.gain.exponentialRampToValueAtTime(i === 3 ? .22 : .16, t0 + d + .02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d + (i === 3 ? .9 : .45));
+      o.connect(g); g.connect(_ac.destination); o.start(t0 + d); o.stop(t0 + d + 1);
+    });
+  } catch (e) {}
+}
 // ---- fenêtre succès / erreur ----
 function popup(type, msg, cb) {
   const old = document.getElementById("pop"); if (old) old.remove();
   const ok = type === "ok", o = document.createElement("div"); o.id = "pop"; o.className = "pop " + type;
   o.innerHTML = '<div class="pbox" role="alertdialog" aria-modal="true"><div class="pic"><svg viewBox="0 0 24 24">' + (ok ? '<path d="M5 12.500l4.500 4.500L19 7.500"/>' : '<path d="M6 6l12 12M18 6L6 18"/>') + '</svg>' + (ok ? Array.from({ length: 8 }, (_, k) => '<i class="spk" style="--a:' + k * 45 + 'deg"></i>').join("") : "") + '</div><h3>' + (ok ? "Succès" : "Erreur") + '</h3><p></p><button type="button" class="go pok">OK</button></div>';
-  o.querySelector("p").textContent = msg; document.body.appendChild(o);
+  o.querySelector("p").textContent = msg; document.body.appendChild(o); if (ok) chime();
   const b = o.querySelector(".pok"); let done = false;
   const close = () => { if (done) return; done = true; o.remove(); if (cb) cb(); };
   b.onclick = close; o.onclick = e => { if (e.target === o) close(); }; b.focus();
