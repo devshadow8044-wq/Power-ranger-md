@@ -160,7 +160,9 @@ $("#af").onsubmit = async e => {
     } else {
       loginFlow = true;
       const c = await auth.signInWithEmailAndPassword(em, pw);
-      if (!c.user.emailVerified) { loginFlow = false; await auth.signOut(); popup("err", "Confirme d’abord ton email (regarde aussi les spams)."); }
+      let blocked = false; try { const d = await db.collection("users").doc(c.user.uid).get(); blocked = d.exists && d.data().blocked === true; } catch (e) {}
+      if (blocked) { loginFlow = false; await auth.signOut(); popup("err", "Ton compte a été bloqué. Contacte le service client."); }
+      else if (!c.user.emailVerified) { loginFlow = false; await auth.signOut(); popup("err", "Confirme d’abord ton email (regarde aussi les spams)."); }
       else { fails = 0; $("#ab").disabled = true; let gone = false; const go = () => { if (!gone) { gone = true; location.replace("accueil.html"); } }; popup("ok", "Connexion réussie ! Bienvenue.", go); setTimeout(go, 2500); }
     }
   } catch (x) {
