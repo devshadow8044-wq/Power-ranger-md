@@ -312,3 +312,4 @@ a.go{display:flex;align-items:center;justify-content:center;text-decoration:none
 .ta:focus{outline:0;border-color:#b6dd3a;box-shadow:0 0 0 5px rgba(190,240,70,.14)}
 .cnt2{display:block;text-align:right;color:var(--mut);font-size:12px;margin:0 6px 12px}
 .sum .big2 .stars{display:flex;justify-content:center}.sum .big2 span{display:block}
+#ssheet{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
