@@ -31,14 +31,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check-compat.js"></script>
 <script src="firebase.js"></script>
 <script>
-// ---- 5 ouvriers de démonstration (à remplacer plus tard par Firebase) ----
-const OUVRIERS = [
-  { nom: "Moussa Diop",     age: 34, lieu: "Thiaroye, Dakar",     metier: "Maçon",         actif: true },
-  { nom: "Ibrahima Ndiaye", age: 41, lieu: "Pikine, Dakar",       metier: "Chef de chantier", actif: true },
-  { nom: "Cheikh Fall",     age: 28, lieu: "Guédiawaye",          metier: "Ferrailleur",   actif: true },
-  { nom: "Abdoulaye Sow",   age: 37, lieu: "Rufisque",            metier: "Carreleur",     actif: true },
-  { nom: "Mamadou Ba",      age: 45, lieu: "Parcelles Assainies", metier: "Plâtrier",      actif: false }
-];
+let OUVRIERS = [];
 const ini = s => s.trim().split(/\s+/).slice(0, 2).map(w => w[0] || "").join("").toUpperCase();
 const toast = t => { const e = $("#toast"); e.textContent = t; e.classList.remove("hide"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.add("hide"), 1800); };
 const PIN = '<svg viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 0 0-14 0c0 5.400 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
@@ -49,6 +42,7 @@ auth.onAuthStateChanged(u => {
   const patron = u.email.toLowerCase() === OWNER_EMAIL.toLowerCase(), n = u.displayName || u.email;
   $("#avt").textContent = ini(n); $("#sn").textContent = n; $("#sm").textContent = u.email + (patron ? " · Patron" : " · Maçon");
   let f = "all", q = "";
+  $("#wl").innerHTML = '<div class="empty">Chargement…</div>';
   function draw() {
     const ql = q.toLowerCase();
     const list = OUVRIERS.filter(o => (f === "all" || (f === "actif") === o.actif) && (!ql || (o.nom + " " + o.metier + " " + o.lieu).toLowerCase().includes(ql)));
@@ -56,7 +50,7 @@ auth.onAuthStateChanged(u => {
     $("#sub").textContent = OUVRIERS.length + " ouvriers · " + nb + " actifs aujourd’hui";
     $("#cnt").textContent = list.length;
     const box = $("#wl"); box.innerHTML = ""; box.className = "";
-    if (!list.length) { const e = document.createElement("div"); e.className = "empty"; e.textContent = "Aucun résultat."; box.appendChild(e); return; }
+    if (!list.length) { const e = document.createElement("div"); e.className = "empty"; e.textContent = OUVRIERS.length ? "Aucun résultat." : "Aucun ouvrier pour le moment."; box.appendChild(e); return; }
     box.className = "wg";
     list.forEach(o => {
       const r = document.createElement("div"); r.className = "wc";
@@ -77,6 +71,7 @@ auth.onAuthStateChanged(u => {
   });
   $("#sb").onclick = () => { $("#qw").classList.toggle("hide"); if (!$("#qw").classList.contains("hide")) $("#qw").focus(); };
   $("#qw").oninput = e => { q = e.target.value; draw(); };
+  db.collection("ouvriers").onSnapshot(s => { OUVRIERS = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.nom || "").localeCompare(b.nom || "")); draw(); }, () => { $("#wl").innerHTML = '<div class="empty">Impossible de charger les ouvriers. Vérifie les règles Firebase.</div>'; });
   const sheet = v => $("#sheet").classList.toggle("hide", !v);
   $("#avt").onclick = () => { location.href = "compte.html"; }; $("#cx").onclick = () => sheet(false);
   $("#sheet").onclick = e => { if (e.target.id === "sheet") sheet(false); };
@@ -85,7 +80,6 @@ auth.onAuthStateChanged(u => {
     const v = b.dataset.v;
     if (v === "home") location.href = "accueil.html"; else if (v === "me") location.href = "compte.html"; else if (v === "work") location.href = "travail.html";
   });
-  draw();
 });
 </script>
 </body>
