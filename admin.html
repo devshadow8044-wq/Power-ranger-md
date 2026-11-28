@@ -3,56 +3,252 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>GalsenApp – Admin</title>
-<script>try{var t=localStorage.getItem("th");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta name="theme-color" content="#0a0a0f">
+<title>App Maçon – Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="pg">
- <div class="bar"><button class="ib" id="back" aria-label="Retour"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><b>Admin</b></div>
- <div id="deny" class="nb hide" style="padding:24px">Accès refusé.</div>
- <div id="panel" class="hide" style="display:flex;flex-direction:column;flex:1;min-height:0">
-  <div class="nb" style="padding-top:14px"><b id="cnt"></b></div>
-  <div style="display:flex;gap:8px;padding:0 16px 8px"><button class="rb" id="ann" style="flex:1;border-radius:24px;font-size:15px">Écrire une annonce</button><button class="rb" id="chg" style="flex:1;border-radius:24px;font-size:15px">Changer le code</button></div>
-  <div id="searchw"><input id="search" placeholder="Chercher un nom, un email ou un numéro…"></div>
-  <div id="list"></div>
- </div>
-</div>
+<div id="bg"></div>
+<main class="pagew adm">
+ <section id="vLogin" class="hide">
+  <div class="top"><div class="logo"><svg viewBox="0 0 26 26"><path d="M13 4C7.800 4 4 7.500 4 12c0 2 .8 3.800 2.200 5.100L5 22l4.600-1.700c1 .3 2.200.5 3.400.5 5.200 0 9-3.500 9-8.400S18.200 4 13 4z"/></svg></div><b>App <i>Maçon</i></b></div>
+  <h1 class="hello" style="margin-top:34px">Espace admin</h1>
+  <p class="role">Connecte-toi avec ton email et ton mot de passe administrateur.</p>
+  <form id="lf" novalidate>
+   <div class="f"><label for="le">Email</label><div class="fi"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg><input id="le" type="email" placeholder="admin@exemple.com" autocomplete="username"></div></div>
+   <div class="f"><label for="lp">Mot de passe</label><div class="fi"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><input id="lp" type="password" placeholder="Ton mot de passe" autocomplete="current-password"><button type="button" class="eye" id="ey" aria-label="Afficher le mot de passe"><svg viewBox="0 0 24 24"><path d="M2 12s3.600-7 10-7 10 7 10 7-3.600 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+   <button class="go" id="lb" style="width:100%;margin-top:8px">Se connecter</button>
+  </form>
+  <div class="trust"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Accès réservé à l’administrateur</span></div>
+  <a href="accueil.html" class="cx" style="display:block;text-align:center;margin-top:18px;text-decoration:none">← Retour à l’application</a>
+ </section>
+ <section id="vHome" class="hide">
+  <header class="dh"><div class="logo" style="width:42px;height:42px"><svg viewBox="0 0 26 26"><path d="M13 4C7.800 4 4 7.500 4 12c0 2 .8 3.800 2.200 5.100L5 22l4.600-1.700c1 .3 2.200.5 3.400.5 5.200 0 9-3.500 9-8.400S18.200 4 13 4z"/></svg></div><div class="sp"></div><button class="rb2" id="out" aria-label="Se déconnecter"><svg viewBox="0 0 24 24"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 8l-4 4 4 4M6 12h10"/></svg></button></header>
+  <h1 class="hello">Espace admin</h1><p class="role" id="who"></p>
+  <div class="stats"><div class="stc"><b id="nO">0</b><span>Ouvriers</span></div><div class="stc"><b id="nU">0</b><span>Utilisateurs</span></div><div class="stc"><b id="nA">0</b><span>Avis</span></div></div>
+  <div class="mn">
+   <a class="mi" href="#ouvriers"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-3.600 2.900-6 6.500-6s6.500 2.400 6.500 6"/><circle cx="17.500" cy="9" r="2.500"/><path d="M17.500 14c2.800 0 4 1.800 4 5"/></svg></div><span>Gérer les ouvriers<small>Ajouter, modifier, supprimer</small></span><svg class="ch" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>
+   <a class="mi" href="#users"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.400 3.600-7 8-7s8 2.600 8 7"/></svg></div><span>Gérer les utilisateurs<small>Voir et bloquer les comptes</small></span><svg class="ch" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>
+   <a class="mi" href="#avis"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3.500l2.700 5.500 6 .9-4.400 4.200 1 6-5.300-2.800-5.300 2.800 1-6L3.300 9.900l6-.9z"/></svg></div><span>Gérer les avis<small>Voir et supprimer</small></span><svg class="ch" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>
+   <a class="mi" href="#cats"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.500" height="7.500" rx="2"/><rect x="13.500" y="3" width="7.500" height="7.500" rx="2"/><rect x="3" y="13.500" width="7.500" height="7.500" rx="2"/><rect x="13.500" y="13.500" width="7.500" height="7.500" rx="2"/></svg></div><span>Gérer les catégories<small>Photos et noms de Travail</small></span><svg class="ch" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>
+  </div>
+  <a href="accueil.html" class="cx" style="display:block;text-align:center;margin-top:20px;text-decoration:none">← Retour à l’application</a>
+ </section>
+ <section id="vOuv" class="hide"><header class="dh"><button class="rb2 bk" aria-label="Retour"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="sp"></div></header><h1 class="hello">Ouvriers</h1><p class="role" id="oSub"></p>
+  <button class="go gold" id="oAdd" style="width:100%;margin-bottom:16px">+ Ajouter un ouvrier</button><div id="lOuv"></div></section>
+ <section id="vUsr" class="hide"><header class="dh"><button class="rb2 bk" aria-label="Retour"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="sp"></div></header><h1 class="hello">Utilisateurs</h1><p class="role" id="uSub"></p>
+  <input class="srch" id="uq" placeholder="Chercher un nom, un email ou un numéro…"><div id="lUsr"></div></section>
+ <section id="vAvi" class="hide"><header class="dh"><button class="rb2 bk" aria-label="Retour"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="sp"></div></header><h1 class="hello">Avis</h1><p class="role" id="aSub"></p><div id="lAvi"></div></section>
+ <section id="vCat" class="hide"><header class="dh"><button class="rb2 bk" aria-label="Retour"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="sp"></div></header><h1 class="hello">Catégories</h1><p class="role">Change la photo et le nom de chaque catégorie de Travail.</p><div id="lCat"></div></section>
+</main>
+<input type="file" id="cfile" accept="image/*" class="hide">
+<div id="sheet" class="hide"><div class="sh2" id="sp"></div></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check-compat.js"></script>
 <script src="firebase.js"></script>
 <script>
-requireUser(async me => {
-  $("#back").onclick = () => { location.href = "chats.html"; };
-  const deny = () => { $("#deny").classList.remove("hide"); };
-  if (me.email.toLowerCase() !== OWNER_EMAIL.toLowerCase()) return deny();
-  const ref = db.collection("config").doc("admin");
-  let snap; try { snap = await ref.get(); } catch (e) { return deny(); }
-  if (!snap.exists) {
-    const c = prompt("Crée ton code secret admin (6 caractères minimum)");
-    if (!c || c.length < 6) return deny();
-    await ref.set({ code: c });
-  } else if (prompt("Code secret admin") !== snap.data().code) { alert("Code incorrect."); return deny(); }
-  $("#panel").classList.remove("hide");
-  $("#ann").onclick = () => { location.href = "chat.html?id=" + ANN; };
-  $("#chg").onclick = async () => { const c = prompt("Nouveau code secret (6 caractères minimum)"); if (c && c.length >= 6) { await ref.set({ code: c }); alert("Code changé."); } };
-  let users = [];
-  const render = () => {
-    const q = $("#search").value.toLowerCase().trim(), qd = digits(q), l = $("#list"); l.innerHTML = "";
-    $("#cnt").textContent = users.length + " utilisateur(s)";
-    users.filter(u => !q || ((u.name || "") + " " + (u.email || "")).toLowerCase().includes(q) || (qd.length >= 3 && digits(u.phone).includes(qd))).forEach(u => {
-      const b = document.createElement("div"); b.className = "item";
-      b.innerHTML = '<div class="av"></div><div class="bx"><div class="r1"><b></b></div><div class="r2"><span class="lm"></span></div></div>';
-      setAv(b.querySelector(".av"), u); b.querySelector("b").textContent = u.name || u.email;
-      b.querySelector(".lm").textContent = (u.email || "") + (u.phone ? " · " + u.phone : "");
-      l.appendChild(b);
+// ---- son de succès (généré par le navigateur, aucun fichier à ajouter) ----
+let _ac;
+function unlockAudio() { try { _ac = _ac || new (window.AudioContext || window.webkitAudioContext)(); if (_ac.state === "suspended") _ac.resume(); } catch (e) {} }
+["click", "touchstart", "keydown"].forEach(ev => document.addEventListener(ev, unlockAudio, { passive: true }));
+function chime() {
+  try {
+    unlockAudio(); const t0 = _ac.currentTime + .25;
+    [[659.25, 0], [830.61, .12], [987.77, .24], [1318.51, .38]].forEach(([f, d], i) => {
+      const o = _ac.createOscillator(), g = _ac.createGain(); o.type = "sine"; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t0 + d); g.gain.exponentialRampToValueAtTime(i === 3 ? .22 : .16, t0 + d + .02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d + (i === 3 ? .9 : .45));
+      o.connect(g); g.connect(_ac.destination); o.start(t0 + d); o.stop(t0 + d + 1);
     });
-  };
-  db.collection("users").onSnapshot(s => { users = s.docs.map(d => ({ id: d.id, ...d.data() })); render(); });
-  $("#search").oninput = render;
+  } catch (e) {}
+}
+// ---- fenêtre succès / erreur ----
+function popup(type, msg, cb) {
+  const old = document.getElementById("pop"); if (old) old.remove();
+  const ok = type === "ok", o = document.createElement("div"); o.id = "pop"; o.className = "pop " + type;
+  o.innerHTML = '<div class="pbox" role="alertdialog" aria-modal="true"><div class="pic"><svg viewBox="0 0 24 24">' + (ok ? '<path d="M5 12.500l4.500 4.500L19 7.500"/>' : '<path d="M6 6l12 12M18 6L6 18"/>') + '</svg>' + (ok ? Array.from({ length: 8 }, (_, k) => '<i class="spk" style="--a:' + k * 45 + 'deg"></i>').join("") : "") + '</div><h3>' + (ok ? "Succès" : "Erreur") + '</h3><p></p><button type="button" class="go pok">OK</button></div>';
+  o.querySelector("p").textContent = msg; document.body.appendChild(o); if (ok) chime();
+  const b = o.querySelector(".pok"); let done = false;
+  const close = () => { if (done) return; done = true; o.remove(); if (cb) cb(); };
+  b.onclick = close; o.onclick = e => { if (e.target === o) close(); }; b.focus();
+}
+
+// ---- confirmation (même fenêtre que succès / erreur) ----
+function ask(msg, yes, label) {
+  const old = document.getElementById("pop"); if (old) old.remove();
+  const o = document.createElement("div"); o.id = "pop"; o.className = "pop err";
+  o.innerHTML = '<div class="pbox" role="alertdialog" aria-modal="true"><div class="pic"><svg viewBox="0 0 24 24"><path d="M12 7v6M12 17.500v.01"/></svg></div><h3>Confirmer</h3><p></p><div class="askb"><button type="button" class="go ghostb" id="aNo">Annuler</button><button type="button" class="go pok" id="aYes"></button></div></div>';
+  o.querySelector("p").textContent = msg; o.querySelector("#aYes").textContent = label || "Supprimer"; document.body.appendChild(o);
+  o.querySelector("#aNo").onclick = () => o.remove(); o.onclick = e => { if (e.target === o) o.remove(); };
+  o.querySelector("#aYes").onclick = () => { o.remove(); yes(); };
+}
+const CATS = [
+  { id: "batiment", nom: "Bâtiment", photo: "https://files.catbox.moe/dgebkl.jpg", icon: '<path d="M5 20V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v15"/><path d="M15 9h3a1 1 0 0 1 1 1v10M3 20h18M9 8h2M9 12h2M9 16h2"/>' },
+  { id: "fondations", nom: "Fondations", photo: "https://files.catbox.moe/k7i63y.jpg", icon: '<path d="M3 20h18M5 20v-4h14v4M7 16v-4h10v4M9 12V8h6v4"/>' },
+  { id: "piscine", nom: "Piscine", photo: "https://files.catbox.moe/kgg7ld.jpg", icon: '<path d="M3 17c1.500 0 1.500 1 3 1s1.500-1 3-1 1.500 1 3 1 1.500-1 3-1 1.500 1 3 1 1.500-1 3-1M3 13c1.500 0 1.500 1 3 1s1.500-1 3-1 1.500 1 3 1 1.500-1 3-1 1.500 1 3 1 1.500-1 3-1M8 11V5a2 2 0 0 1 4 0M14 11V5a2 2 0 0 1 4 0"/>' },
+  { id: "escaliers", nom: "Escaliers", photo: "https://files.catbox.moe/d1n595.jpg", icon: '<path d="M3 20h4v-4h4v-4h4V8h4V4h2"/><path d="M3 20h18"/>' },
+  { id: "elevation", nom: "Élévation des murs", photo: "", icon: '<rect x="3" y="5" width="18" height="14" rx="1.500"/><path d="M3 10h18M3 14.500h18M9 5v5M15 10v4.500M9 14.500V19"/>' },
+  { id: "dalles", nom: "Dalles et planchers", photo: "", icon: '<path d="M3 9l9-5 9 5-9 5z"/><path d="M3 14l9 5 9-5"/>' },
+  { id: "poteaux", nom: "Poteaux et poutres", photo: "", icon: '<path d="M3 5h18M3 9h18M7 9v11M17 9v11M5 20h4M15 20h4"/>' },
+  { id: "enduit", nom: "Enduit et crépissage", photo: "", icon: '<rect x="4" y="4" width="13" height="6" rx="2"/><path d="M17 7h2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-7v3"/><rect x="10" y="15" width="4" height="6" rx="1.500"/>' },
+  { id: "carrelage", nom: "Carrelage", photo: "", icon: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 4v16M4 12h16"/>' },
+  { id: "chape", nom: "Chape", photo: "", icon: '<rect x="3" y="9" width="18" height="6" rx="2"/><circle cx="12" cy="12" r="1.500"/><path d="M7 12h2M15 12h2"/>' },
+  { id: "cloture", nom: "Clôture", photo: "", icon: '<path d="M4 20V8l2-2 2 2v12M10 20V8l2-2 2 2v12M16 20V8l2-2 2 2v12M3 13h18"/>' },
+  { id: "renovation", nom: "Rénovation", photo: "", icon: '<path d="M14.500 6.500a4 4 0 0 0 4.800 4.800L20 12l-8 8-5-5 8-8z"/><path d="M4 20l3-3"/>' }
+];
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const ini = s => String(s || "?").trim().split(/\s+/).slice(0, 2).map(w => w[0] || "").join("").toUpperCase();
+const ico = p => '<svg viewBox="0 0 24 24">' + p + '</svg>';
+const I = { edit: '<path d="M4 20h4L19 9a2.800 2.800 0 0 0-4-4L4 16z"/><path d="M13.500 6.500l4 4"/>', del: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>', ban: '<circle cx="12" cy="12" r="8.500"/><path d="M6 6l12 12"/>', ok: '<path d="M5 12.500l4.500 4.500L19 7.500"/>', cam: '<path d="M4 8a2 2 0 0 1 2-2h2l1.500-2h5L16 6h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.500" r="3.500"/>' };
+const STAR = '<svg viewBox="0 0 24 24"><path d="M12 3.500l2.700 5.500 6 .9-4.400 4.200 1 6-5.300-2.800-5.300 2.800 1-6L3.300 9.900l6-.9z"/></svg>';
+const starsRow = n => { let h = ""; for (let i = 1; i <= 5; i++) h += STAR.replace("<svg", i <= n ? '<svg class="on"' : "<svg"); return h; };
+const ib = (a, cls, p, label) => '<button class="ib ' + cls + '" data-a="' + a + '" aria-label="' + label + '">' + ico(p) + '</button>';
+
+// photo recadrée et réduite
+function readImg(file, w, h) {
+  return new Promise((ok, no) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => { const c = document.createElement("canvas"); c.width = w; c.height = h; const r = Math.max(w / img.width, h / img.height), sw = w / r, sh = h / r;
+      c.getContext("2d").drawImage(img, (img.width - sw) / 2, (img.height - sh) / 2, sw, sh, 0, 0, w, h); URL.revokeObjectURL(url); ok(c.toDataURL("image/jpeg", .78)); };
+    img.onerror = () => no(); img.src = url;
+  });
+}
+// fenêtre de formulaire
+const closeSheet = () => $("#sheet").classList.add("hide");
+const sheet = html => { $("#sp").innerHTML = html + '<button type="button" class="cx" id="scl">Fermer</button>'; $("#sheet").classList.remove("hide"); $("#scl").onclick = closeSheet; };
+$("#sheet").onclick = e => { if (e.target.id === "sheet") closeSheet(); };
+
+// anti-force brute
+let fails = 0, lockMem = 0;
+const lockLeft = () => { try { return Math.max(0, Math.ceil(((+localStorage.getItem("am_alock")) - Date.now()) / 1000)); } catch (e) { return lockMem > Date.now() ? Math.ceil((lockMem - Date.now()) / 1000) : 0; } };
+function failed() { if (++fails >= 5) { fails = 0; lockMem = Date.now() + 60000; try { localStorage.setItem("am_alock", lockMem); } catch (e) {} } }
+
+const isAdmin = u => u && u.emailVerified && u.email.toLowerCase() === OWNER_EMAIL.toLowerCase();
+let started = false, fresh = false, unsubs = [], O = [], U = [], A = [], CO = {}, pend = {}, curCat = null, uFilter = "", ME = null;
+const show = id => ["vLogin", "vHome", "vOuv", "vUsr", "vAvi", "vCat"].forEach(x => $("#" + x).classList.toggle("hide", x !== id));
+const VIEWS = { ouvriers: "vOuv", users: "vUsr", avis: "vAvi", cats: "vCat" };
+function route() { if (!started) return; show(VIEWS[location.hash.slice(1)] || "vHome"); scrollTo(0, 0); }
+
+// ---------- connexion ----------
+$("#ey").onclick = () => { const i = $("#lp"); i.type = i.type === "password" ? "text" : "password"; $("#ey").classList.toggle("on", i.type === "text"); };
+$("#lf").onsubmit = async e => {
+  e.preventDefault();
+  if (lockLeft() > 0) return popup("err", "Trop d’essais. Réessaie dans " + lockLeft() + " s.");
+  const em = $("#le").value.trim(), pw = $("#lp").value;
+  if (!/^\S+@\S+\.\S+$/.test(em)) return popup("err", "Entre un email valide.");
+  if (!pw) return popup("err", "Entre ton mot de passe.");
+  $("#lb").disabled = true; fresh = true;
+  try { await auth.signInWithEmailAndPassword(em, pw); }
+  catch (x) {
+    fresh = false;
+    const m = { "auth/invalid-credential": "Email ou mot de passe incorrect.", "auth/wrong-password": "Email ou mot de passe incorrect.", "auth/user-not-found": "Email ou mot de passe incorrect.", "auth/invalid-email": "Email invalide.", "auth/too-many-requests": "Trop d’essais. Réessaie plus tard." };
+    if (x.code === "auth/invalid-credential" || x.code === "auth/wrong-password") failed();
+    popup("err", m[x.code] || "Erreur : " + x.code);
+  }
+  $("#lb").disabled = false;
+};
+$("#out").onclick = () => auth.signOut();
+document.querySelectorAll(".bk").forEach(b => b.onclick = () => { location.hash = ""; });
+window.addEventListener("hashchange", route);
+
+auth.onAuthStateChanged(u => {
+  if (!u) { unsubs.forEach(f => f()); unsubs = []; started = false; ME = null; O = []; U = []; A = []; show("vLogin"); return; }
+  if (!isAdmin(u)) { fresh = false; auth.signOut(); popup("err", "Accès réservé à l’administrateur."); return; }
+  if (started) return;
+  started = true; ME = u; $("#who").textContent = u.email;
+  const fail = () => popup("err", "Impossible de lire les données. Vérifie les règles Firebase.");
+  unsubs.push(db.collection("ouvriers").onSnapshot(s => { O = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.nom || "").localeCompare(b.nom || "")); renderO(); }, fail));
+  unsubs.push(db.collection("users").onSnapshot(s => { U = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.name || "").localeCompare(b.name || "")); renderU(); }, () => {}));
+  unsubs.push(db.collection("avis").onSnapshot(s => { A = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.at ? b.at.toMillis() : 0) - (a.at ? a.at.toMillis() : 0)); renderA(); }, () => {}));
+  unsubs.push(db.collection("categories").onSnapshot(s => { CO = {}; s.forEach(d => CO[d.id] = d.data()); renderC(); }, () => {}));
+  route();
+  if (fresh) { fresh = false; popup("ok", "Bienvenue dans l’espace admin."); }
 });
+
+// ---------- ouvriers ----------
+function renderO() {
+  const act = O.filter(o => o.actif).length;
+  $("#nO").textContent = O.length; $("#oSub").textContent = O.length + " ouvrier" + (O.length > 1 ? "s" : "") + " · " + act + " actif" + (act > 1 ? "s" : "");
+  $("#lOuv").innerHTML = O.length ? O.map(o => '<div class="ar" data-id="' + esc(o.id) + '"><div class="cav">' + (o.photo ? '<img src="' + esc(o.photo) + '" alt="">' : esc(ini(o.nom))) + '</div><div class="am"><b>' + esc(o.nom) + '<span class="tag ' + (o.actif ? "v" : "r") + '">' + (o.actif ? "Actif" : "Inactif") + '</span></b><small>' + esc(o.metier) + " · " + esc(o.age) + " ans · " + esc(o.lieu) + '</small></div><div class="acts">' + ib("edit", "gold", I.edit, "Modifier") + ib("del", "red", I.del, "Supprimer") + '</div></div>').join("") : '<div class="empty">Aucun ouvrier. Appuie sur « Ajouter un ouvrier ».</div>';
+}
+$("#lOuv").onclick = e => {
+  const b = e.target.closest("[data-a]"); if (!b) return; const id = b.closest(".ar").dataset.id, o = O.find(x => x.id === id); if (!o) return;
+  if (b.dataset.a === "edit") formO(o);
+  else ask("Supprimer " + o.nom + " ? Cette action est définitive.", async () => { try { await db.collection("ouvriers").doc(id).delete(); popup("ok", "Ouvrier supprimé."); } catch (x) { popup("err", "Suppression impossible."); } });
+};
+$("#oAdd").onclick = () => formO(null);
+function formO(o) {
+  let photo = o && o.photo || "";
+  sheet('<h3>' + (o ? "Modifier" : "Ajouter") + ' un ouvrier</h3><p>Renseigne les informations de l’ouvrier.</p>' +
+    '<div class="pph"><button type="button" class="pslot" id="fph" aria-label="Photo"></button><small>Photo (facultatif)</small><input type="file" id="ffile" accept="image/*" class="hide"></div>' +
+    '<div class="f"><label for="fn">Nom complet</label><div class="fi plain"><input id="fn" type="text" placeholder="Moussa Diop" maxlength="40"></div></div>' +
+    '<div class="f"><label for="fa">Âge</label><div class="fi plain"><input id="fa" type="number" inputmode="numeric" placeholder="34" min="14" max="90"></div></div>' +
+    '<div class="f"><label for="fl">Habite à</label><div class="fi plain"><input id="fl" type="text" placeholder="Thiaroye, Dakar" maxlength="50"></div></div>' +
+    '<div class="f"><label for="fm">Ce qu’il travaille</label><div class="fi plain"><input id="fm" type="text" placeholder="Maçon, carreleur…" maxlength="40"></div></div>' +
+    '<label class="sw"><span>Actif aujourd’hui</span><input type="checkbox" id="fact"></label><button class="go" id="fsave">Enregistrer</button>');
+  const paint = () => { $("#fph").innerHTML = photo ? '<img alt="">' : ico(I.cam); if (photo) $("#fph").firstChild.src = photo; }; paint();
+  $("#fn").value = o ? o.nom || "" : ""; $("#fa").value = o ? o.age || "" : ""; $("#fl").value = o ? o.lieu || "" : ""; $("#fm").value = o ? o.metier || "" : ""; $("#fact").checked = o ? !!o.actif : true;
+  $("#fph").onclick = () => $("#ffile").click();
+  $("#ffile").onchange = async e => { const f = e.target.files[0]; e.target.value = ""; if (!f) return; try { photo = await readImg(f, 320, 320); paint(); } catch (x) { popup("err", "Image non valide."); } };
+  $("#fsave").onclick = async () => {
+    const d = { nom: $("#fn").value.trim().replace(/\s+/g, " "), age: parseInt($("#fa").value, 10), lieu: $("#fl").value.trim(), metier: $("#fm").value.trim(), actif: $("#fact").checked, photo };
+    if (d.nom.length < 2) return popup("err", "Entre le nom de l’ouvrier.");
+    if (!(d.age >= 14 && d.age <= 90)) return popup("err", "Entre un âge valide.");
+    if (!d.lieu) return popup("err", "Entre où il habite.");
+    if (!d.metier) return popup("err", "Entre ce qu’il travaille.");
+    try { if (o) await db.collection("ouvriers").doc(o.id).set(d, { merge: true }); else await db.collection("ouvriers").add(Object.assign(d, { at: firebase.firestore.FieldValue.serverTimestamp() })); closeSheet(); popup("ok", o ? "Ouvrier modifié." : "Ouvrier ajouté."); }
+    catch (x) { popup("err", "Enregistrement impossible. Vérifie les règles Firebase."); }
+  };
+}
+
+// ---------- utilisateurs ----------
+function renderU() {
+  $("#nU").textContent = U.length; const q = uFilter.toLowerCase(), nb = U.filter(x => x.blocked).length;
+  const L = U.filter(x => !q || ((x.name || "") + " " + (x.email || "") + " " + (x.phone || "")).toLowerCase().includes(q));
+  $("#uSub").textContent = U.length + " compte" + (U.length > 1 ? "s" : "") + " · " + nb + " bloqué" + (nb > 1 ? "s" : "");
+  $("#lUsr").innerHTML = L.length ? L.map(x => { const me = (x.email || "").toLowerCase() === OWNER_EMAIL.toLowerCase();
+    return '<div class="ar" data-id="' + esc(x.id) + '"><div class="cav">' + (x.photo ? '<img src="' + esc(x.photo) + '" alt="">' : esc(ini(x.name))) + '</div><div class="am"><b>' + esc(x.name || "Sans nom") + (me ? '<span class="tag g">Patron</span>' : "") + (x.blocked ? '<span class="tag r">Bloqué</span>' : "") + '</b><small>' + esc(x.email) + '</small><small>' + esc(x.phone || "") + '</small></div>' + (me ? "" : '<div class="acts">' + (x.blocked ? ib("blk", "grn", I.ok, "Débloquer") : ib("blk", "red", I.ban, "Bloquer")) + '</div>') + '</div>'; }).join("") : '<div class="empty">Aucun utilisateur.</div>';
+}
+$("#uq").oninput = e => { uFilter = e.target.value; renderU(); };
+$("#lUsr").onclick = e => {
+  const b = e.target.closest("[data-a]"); if (!b) return; const id = b.closest(".ar").dataset.id, x = U.find(v => v.id === id); if (!x) return;
+  const run = async v => { try { await db.collection("users").doc(id).set({ blocked: v }, { merge: true }); popup("ok", v ? "Compte bloqué." : "Compte débloqué."); } catch (er) { popup("err", "Action impossible. Vérifie les règles Firebase."); } };
+  if (x.blocked) run(false); else ask("Bloquer " + (x.name || x.email) + " ? Il ne pourra plus se connecter à l’application.", () => run(true), "Bloquer");
+};
+
+// ---------- avis ----------
+function renderA() {
+  $("#nA").textContent = A.length; $("#aSub").textContent = A.length + " avis" + (A.length ? " · note moyenne " + (A.reduce((s, r) => s + (+r.stars || 0), 0) / A.length).toFixed(1).replace(".", ",") + "/5" : "");
+  $("#lAvi").innerHTML = A.length ? A.map(r => '<div class="ar" data-id="' + esc(r.id) + '"><div class="cav">' + esc(ini(r.name)) + '</div><div class="am"><b>' + esc(r.name || "Utilisateur") + '</b><div class="stars" style="margin-top:3px">' + starsRow(+r.stars || 0) + '</div>' + (r.text ? '<p>' + esc(r.text) + '</p>' : "") + '<small>' + (r.at ? r.at.toDate().toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) : "À l’instant") + '</small></div><div class="acts">' + ib("del", "red", I.del, "Supprimer") + '</div></div>').join("") : '<div class="empty">Aucun avis pour le moment.</div>';
+}
+$("#lAvi").onclick = e => {
+  const b = e.target.closest("[data-a]"); if (!b) return; const id = b.closest(".ar").dataset.id;
+  ask("Supprimer cet avis ? Cette action est définitive.", async () => { try { await db.collection("avis").doc(id).delete(); popup("ok", "Avis supprimé."); } catch (x) { popup("err", "Suppression impossible."); } });
+};
+
+// ---------- catégories ----------
+function thumb(c) { const photo = pend[c.id] != null ? pend[c.id] : (CO[c.id] && CO[c.id].photo) || c.photo; return photo ? '<img src="' + esc(photo) + '" alt="" referrerpolicy="no-referrer">' : ico(c.icon); }
+function renderC() {
+  if (document.activeElement && document.activeElement.closest && document.activeElement.closest("#lCat")) return;
+  $("#lCat").innerHTML = CATS.map(c => '<div class="cr" data-id="' + c.id + '"><div class="cth">' + thumb(c) + '</div><div class="cbody"><input class="cn" value="' + esc((CO[c.id] && CO[c.id].nom) || c.nom) + '" maxlength="30"><div class="crb"><button class="mini" data-a="ph">Photo</button><button class="mini g" data-a="sv">Enregistrer</button><button class="mini" data-a="rs">Réinitialiser</button></div></div></div>').join("");
+}
+$("#lCat").onclick = e => {
+  const b = e.target.closest("[data-a]"); if (!b) return; const row = b.closest(".cr"), id = row.dataset.id, c = CATS.find(x => x.id === id);
+  if (b.dataset.a === "ph") { curCat = id; $("#cfile").click(); }
+  else if (b.dataset.a === "sv") {
+    const nom = row.querySelector(".cn").value.trim() || c.nom, photo = pend[id] != null ? pend[id] : (CO[id] && CO[id].photo) || "";
+    db.collection("categories").doc(id).set({ nom, photo }).then(() => { delete pend[id]; popup("ok", "Catégorie enregistrée.", renderC); }).catch(() => popup("err", "Enregistrement impossible. Vérifie les règles Firebase."));
+  } else ask("Remettre le nom et la photo d’origine pour « " + c.nom + " » ?", () => { delete pend[id]; db.collection("categories").doc(id).delete().then(() => { popup("ok", "Catégorie réinitialisée.", renderC); }).catch(() => popup("err", "Action impossible.")); }, "Réinitialiser");
+};
+$("#cfile").onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f || !curCat) return;
+  try { pend[curCat] = await readImg(f, 640, 480); const c = CATS.find(x => x.id === curCat), r = $('#lCat .cr[data-id="' + curCat + '"] .cth'); if (r) r.innerHTML = thumb(c); } catch (x) { popup("err", "Image non valide."); }
+};
+
 </script>
 </body>
 </html>
