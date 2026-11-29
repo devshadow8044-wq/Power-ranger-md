@@ -377,3 +377,32 @@ a.mi{color:inherit;text-decoration:none}
 .tabs button:focus-visible{box-shadow:0 0 0 3px rgba(255,255,255,.5)}
 .tabs button.on{border-color:#fff;box-shadow:0 0 0 2px #b8860b,0 8px 22px rgba(245,197,66,.45)}
 .tabs{padding:4px 0 10px;overflow:visible}
+
+/* ===== style « photo plein écran » : page de connexion / inscription (body.auth) ===== */
+body.auth{background:#050a06}
+#bgp{position:fixed;inset:0;pointer-events:none;background:radial-gradient(80% 45% at 50% 0%,rgba(70,170,30,.38),transparent 70%),#050a06;background-size:cover;background-position:center top;transition:opacity .6s}
+body.auth #bg{background:linear-gradient(180deg,rgba(3,9,5,.42) 0%,rgba(3,9,5,.74) 40%,rgba(3,8,5,.97) 100%)}
+body.auth .top{flex-direction:column;align-items:center;gap:8px;text-align:center;padding-top:6px}
+body.auth .top b{flex:none;font-size:30px;letter-spacing:-.6px}
+body.auth .top i{color:#8cff2e}
+body.auth .logo{width:78px;height:78px;background:linear-gradient(135deg,#9dff3a,#3de800);box-shadow:0 10px 30px rgba(80,230,20,.45)}
+body.auth .logo svg{width:44px;height:44px}
+.tag2{display:flex;align-items:center;justify-content:center;gap:10px;color:#cfd8d1;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.tag2::before,.tag2::after{content:"";width:26px;height:2px;border-radius:1px;background:#8cff2e}
+body.auth #dots{margin-top:12px}
+body.auth .dot.on{background:#8cff2e}
+body.auth #tt,body.auth #cf .big{text-align:center;font-size:clamp(30px,8.5vw,36px);margin:24px 0 8px}
+body.auth #st{text-align:center;color:#c3ccc5;margin-bottom:20px}
+body.auth .f label{color:#d3dbd5;font-size:13.5px}
+body.auth .fi svg{stroke:#c3ccc5}
+body.auth .fi input{height:56px;background:rgba(16,22,26,.62);border:1.5px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+body.auth .fi input::placeholder{color:#8b958e}
+body.auth .fi input:focus{border-color:#8cff2e;box-shadow:0 0 0 4px rgba(140,255,46,.18)}
+body.auth .fi input.bad{border-color:var(--bad)}
+body.auth .go{height:58px;border-radius:30px;font-size:18px;border:0;color:#0a1a04;background:linear-gradient(90deg,#8cff2e,#35e800);box-shadow:0 10px 30px rgba(70,230,10,.38)}
+body.auth #bk,body.auth .lnk{color:#8cff2e}
+body.auth .lnk:disabled{color:#8b958e}
+body.auth .csub{color:#c3ccc5}
+body.auth .chint,body.auth .trust{color:#a9b3ab}
+body.auth .cap{background:linear-gradient(160deg,rgba(27,27,36,.75),rgba(18,18,26,.75)) padding-box,linear-gradient(135deg,#fff3b0,#f7d154 25%,#b8860b 50%,#ffe27a 75%,#d4a017) border-box}
+body.auth .fi svg{z-index:2;pointer-events:none}body.auth .fi .eye{z-index:3}body.auth .fi .eye svg{pointer-events:none}
