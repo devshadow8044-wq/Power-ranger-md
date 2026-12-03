@@ -1,11 +1,6 @@
 {
-  "rewrites": [
-    { "source": "/", "destination": "/index.html" },
-    { "source": "/chats", "destination": "/chats.html" },
-    { "source": "/chat", "destination": "/chat.html" },
-    { "source": "/actus", "destination": "/actus.html" },
-    { "source": "/appels", "destination": "/appels.html" },
-    { "source": "/parametres", "destination": "/parametres.html" },
-    { "source": "/admin", "destination": "/admin.html" }
-  ]
+  "version": 2,
+  "builds": [{ "src": "index.js", "use": "@vercel/node", "config": { "includeFiles": ["pair.html", "plugins/**", "lib/**", "data/**"] } }],
+  "routes": [{ "src": "/(.*)", "dest": "/index.js" }],
+  "functions": { "index.js": { "maxDuration": 60 } }
 }
